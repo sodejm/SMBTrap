@@ -1,0 +1,177 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "import:Crypto",
+      "description": "smbtrap/quickcrack.py imports Crypto.Cipher. The Python distribution providing this namespace is unspecified.",
+      "name": "Crypto",
+      "scope": "required",
+      "type": "library"
+    },
+    {
+      "bom-ref": "pkg:pypi/bitarray",
+      "description": "Imported by smbtrap/quickcrack.py.",
+      "name": "bitarray",
+      "purl": "pkg:pypi/bitarray",
+      "scope": "required",
+      "type": "library"
+    },
+    {
+      "bom-ref": "pkg:pypi/impacket",
+      "description": "Imported by smbtrap/smbtrap2.py.",
+      "name": "impacket",
+      "purl": "pkg:pypi/impacket",
+      "scope": "required",
+      "type": "library"
+    },
+    {
+      "bom-ref": "pkg:pypi/mitmproxy",
+      "description": "The optional inline integration imports libmproxy.",
+      "name": "mitmproxy",
+      "purl": "pkg:pypi/mitmproxy",
+      "scope": "optional",
+      "type": "library"
+    },
+    {
+      "bom-ref": "pkg:pypi/netlib",
+      "description": "Imported by the optional legacy mitmproxy integration.",
+      "name": "netlib",
+      "purl": "pkg:pypi/netlib",
+      "scope": "optional",
+      "type": "library"
+    },
+    {
+      "bom-ref": "pkg:pypi/tornado",
+      "description": "Imported by smbtrap/redirect_server.py.",
+      "name": "tornado",
+      "purl": "pkg:pypi/tornado",
+      "scope": "required",
+      "type": "library"
+    },
+    {
+      "bom-ref": "runtime:python",
+      "description": "The README specifies the Python 2.7 series.",
+      "name": "Python",
+      "scope": "required",
+      "type": "platform"
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "application:smbtrap"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "import:Crypto",
+        "pkg:pypi/bitarray",
+        "pkg:pypi/impacket",
+        "pkg:pypi/mitmproxy",
+        "pkg:pypi/netlib",
+        "pkg:pypi/tornado",
+        "runtime:python"
+      ],
+      "ref": "application:smbtrap"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "application:smbtrap",
+      "components": [
+        {
+          "bom-ref": "file:LICENSE",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3989ebba991a18fa7c8aad5bbb7fcbdcd8e7bcf00e6ed168873d66f7c8babfe2"
+            }
+          ],
+          "name": "LICENSE",
+          "type": "file"
+        },
+        {
+          "bom-ref": "file:README.md",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "07701b5c4649b975f08d074607be77b97fb897d253c5d0a9599baa5602d96c64"
+            }
+          ],
+          "name": "README.md",
+          "type": "file"
+        },
+        {
+          "bom-ref": "file:external_project_modules/mitmproxy/smbtrap-mitmproxy-inline.py",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c33b24d52b651a108fbca4480f38cefce3a6643391f398ea502a480240e06ada"
+            }
+          ],
+          "name": "external_project_modules/mitmproxy/smbtrap-mitmproxy-inline.py",
+          "type": "file"
+        },
+        {
+          "bom-ref": "file:smbtrap/quickcrack.py",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a5d78d3290dfaffeff63b19101af59aa75f292530afb9c8ef7381baa23028951"
+            }
+          ],
+          "name": "smbtrap/quickcrack.py",
+          "type": "file"
+        },
+        {
+          "bom-ref": "file:smbtrap/redirect_server.py",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a3838a3016db9dff92e8d55b3950c692b75d31140f6acae1ca631dedac2fead8"
+            }
+          ],
+          "name": "smbtrap/redirect_server.py",
+          "type": "file"
+        },
+        {
+          "bom-ref": "file:smbtrap/smb.conf",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "00da702c65919c17c02e38ff1e7940444b717e2093cebaa8d9749e82aa4a5413"
+            }
+          ],
+          "name": "smbtrap/smb.conf",
+          "type": "file"
+        },
+        {
+          "bom-ref": "file:smbtrap/smbtrap2.py",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "70d88d46829b8ad0e6a4bb03349717fce8b8ab56504af13a84f07924a7bec749"
+            }
+          ],
+          "name": "smbtrap/smbtrap2.py",
+          "type": "file"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "SMBTrap",
+      "type": "application"
+    }
+  },
+  "specVersion": "1.6",
+  "version": 1
+}

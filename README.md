@@ -16,3 +16,29 @@ Dependencies
  - bitarray
  - tornado
  - ntpath
+
+## Software bill of materials
+
+[The CycloneDX 1.6 SBOM](sbom.cdx.json) identifies the checked-in application
+files by SHA-256 and lists the dependencies named in the README or imported
+by those files. It includes the documented Python 2.7 runtime and the legacy
+mitmproxy integration. The Python standard library comes with the runtime.
+
+The inventory has incomplete dependency coverage. This repository has no
+package manifest or lockfile, so exact package versions and transitive
+dependencies are unresolved. The distribution providing the `Crypto`
+namespace is also unresolved. The inventory describes source, with no
+installed environment or deployment dependencies examined.
+
+When source or dependency information changes, review the source path and
+dependency lists in `scripts/sbom.py`, then stage the changed inputs and run:
+
+```sh
+python3 scripts/sbom.py
+git add sbom.cdx.json
+python3 scripts/sbom.py --check
+```
+
+The **Verify CycloneDX SBOM** check rejects a missing or stale inventory and
+requires new tracked paths to be classified. It uses Git and Python 3 and
+does not install dependencies or run SMBTrap.
