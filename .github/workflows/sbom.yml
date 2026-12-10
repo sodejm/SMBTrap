@@ -1,0 +1,22 @@
+name: CycloneDX SBOM
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify CycloneDX SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s scripts -p test_sbom.py -v
+      - run: python3 -B scripts/sbom.py --check
